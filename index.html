@@ -27,6 +27,10 @@ select:focus-visible,a:focus-visible{outline:3px solid var(--sol);outline-offset
 #resultado{margin-top:24px}
 #resultado p{margin-bottom:6px}
 .turma{font-size:clamp(28px,5vw,38px);font-weight:700;margin:2px 0 8px}
+.matricula{margin-top:24px;text-align:center}
+.matricula p{font-size:15px;color:var(--suave);margin:12px auto 0;max-width:52ch}
+.botao{display:inline-block;background:var(--azul);color:#fff;font-weight:700;font-size:19px;text-decoration:none;padding:14px 32px;border-radius:12px}
+.botao:hover{background:#0f2350}
 .caminho{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0;margin:20px 0 0}
 .caminho li{background:var(--fundo);border-radius:12px;padding:10px 14px;line-height:1.3}
 .caminho li:first-child{background:var(--sol);color:#2a2000}
@@ -66,6 +70,10 @@ footer a{color:var(--azul)}
    <label>Ano letivo<select id="letivo"></select></label>
   </div>
   <div id="resultado" aria-live="polite"></div>
+  <div id="matricula" class="matricula">
+   <a class="botao" id="link-matricula" target="_blank" rel="noopener">Fazer a matrícula 2027</a>
+   <p>Abre o site oficial Matrículas do Amazonas, em outra aba. Lá você reserva a vaga. Depois, vá à escola com os documentos em até 3 dias úteis para confirmar.</p>
+  </div>
  </div>
 
  <h2>Tabela da Educação Infantil <span class="al"></span></h2>
@@ -111,6 +119,8 @@ const UMEIS = [                // [nome, endereço]
   ["UMEI Prof.ª Silvânia da Silva e Silva", "Rodovia AM-070, Cacau Pirêra"]
 ];
 const LISTA_CONFERIDA = false; // mude para true quando a SEMEI confirmar: o aviso some
+const SITE_MATRICULA = "https://www.matriculas.am.gov.br/pt-br";
+const ANO_MATRICULA = 2027;    // o botão só aparece quando este ano letivo está escolhido
 const WHATSAPP = "";           // exemplo: "5592999999999" (vazio = não aparece)
 /* ====================================== */
 const $=i=>document.getElementById(i),M=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
@@ -123,6 +133,7 @@ const anos=i=>i<1?"menos de 1 ano":i==1?"1 ano":i+" anos";
 function mostrar(){
  const L=+$("letivo").value,m=+$("mes").value,a=+$("ano").value,r=$("resultado");
  const i=m&&a?L-a-(m>3?1:0):null;
+ $("matricula").hidden=L!==ANO_MATRICULA;
  document.querySelectorAll(".al").forEach(e=>e.textContent=L);
  $("tabela").innerHTML=TURMAS.map((t,k)=>`<tr class="${k===i?"marcada":""}"><td>${t}</td><td>${anos(k)}</td><td>01/04/${L-k-1} a 31/03/${L-k}</td></tr>`).join("");
  if(i===null){r.innerHTML="";return}
@@ -135,6 +146,7 @@ function mostrar(){
  r.innerHTML=quem+`<div class="turma">${nome(i)}${i>5?" do Ensino Fundamental":""}</div><p>Em 31 de março de ${L}, a criança terá ${anos(i)}. ${txt}</p><ul class="caminho" aria-label="Turma em cada ano">${c}</ul>${i<=5?`<p style="margin-top:18px"><a href="#umeis">Ver as UMEIs de Iranduba</a></p>`:""}`;
 }
 ["mes","ano","letivo"].forEach(i=>$(i).addEventListener("change",mostrar));
+$("link-matricula").href=SITE_MATRICULA;$("link-matricula").textContent="Fazer a matrícula "+ANO_MATRICULA;
 $("lista").innerHTML=UMEIS.map(u=>`<li><b>${u[0]}</b>${u[1]}</li>`).join("");
 if(LISTA_CONFERIDA)$("conferir").remove();
 if(WHATSAPP)$("contato").innerHTML=`Ficou com dúvida? <a href="https://wa.me/${WHATSAPP}">Fale com a SEMEI pelo WhatsApp</a>`;
