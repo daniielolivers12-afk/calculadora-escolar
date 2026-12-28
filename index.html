@@ -42,15 +42,10 @@ td{border-top:1px solid var(--linha)}
 td:first-child{font-weight:700}
 tr.marcada td{background:var(--sol);color:#2a2000}
 ul.regras{padding-left:20px;margin:0 0 12px}
-.umeis{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.umeis li{background:#fff;border-radius:14px;padding:16px 18px;line-height:1.4}
-.umeis b{display:block;color:var(--azul)}
-.aviso{background:var(--sol);color:#2a2000;font-weight:700;border-radius:10px;padding:8px 14px;width:fit-content}
-#resultado a{color:var(--azul);font-weight:700}
 footer{padding-top:32px;padding-bottom:40px;font-size:15px;color:var(--suave)}
 footer a{color:var(--azul)}
 @media(max-width:620px){
- .campos{grid-template-columns:1fr}.caminho{grid-template-columns:1fr 1fr}.umeis{grid-template-columns:1fr}
+ .campos{grid-template-columns:1fr}.caminho{grid-template-columns:1fr 1fr}
  .cartao{padding:20px}th,td{padding:11px 10px;font-size:15px}}
 </style>
 </head>
@@ -83,11 +78,6 @@ footer a{color:var(--azul)}
   <tbody id="tabela"></tbody>
  </table>
 
- <h2 id="umeis">UMEIs de Iranduba</h2>
- <p>As Unidades Municipais de Educação Infantil são dedicadas às crianças pequenas. Outras escolas municipais também oferecem pré-escola.</p>
- <p id="conferir" class="aviso">Lista em conferência pela SEMEI.</p>
- <ul id="lista" class="umeis"></ul>
-
  <h2>Por que 31 de março?</h2>
  <p>É a data usada em todo o país. Vale a idade que a criança já completou nesse dia. Quem faz aniversário de 1º de abril em diante fica na turma da idade anterior.</p>
  <ul class="regras">
@@ -112,13 +102,6 @@ const TURMAS = [               // nome da turma por idade: 0, 1, 2, 3, 4 e 5 ano
   "Pré-escola II"
 ];
 const ANOS_LETIVOS = [2027, 2028];
-const UMEIS = [                // [nome, endereço]
-  ["UMEI Prof.ª Ana dos Santos Monteiro", "Rua Liberman Moreno, s/n, Morada do Sol"],
-  ["UMEI Maria da Soledade Lima e Silva", "Centro, próximo à Praça dos Três Poderes"],
-  ["UMEI Prof.ª Maria do Socorro da Silva Macedo", "Rodovia Manoel Urbano, km 1, Cacau Pirêra"],
-  ["UMEI Prof.ª Silvânia da Silva e Silva", "Rodovia AM-070, Cacau Pirêra"]
-];
-const LISTA_CONFERIDA = false; // mude para true quando a SEMEI confirmar: o aviso some
 const SITE_MATRICULA = "https://www.matriculas.am.gov.br/pt-br";
 const ANO_MATRICULA = 2027;    // o botão só aparece quando este ano letivo está escolhido
 const WHATSAPP = "";           // exemplo: "5592999999999" (vazio = não aparece)
@@ -143,12 +126,10 @@ function mostrar(){
  if(i>14){r.innerHTML=quem+`<div class="turma">Idade acima do 9º ano</div><p>Procure a SEMEI para saber as opções de estudo.</p>`;return}
  const txt=i<=3?"Educação Infantil. A matrícula na creche é opcional.":i<=5?"Educação Infantil. A matrícula é obrigatória a partir dos 4 anos.":"Ensino Fundamental. A matrícula é obrigatória.";
  let c="";for(let k=0;k<4&&nome(i+k);k++)c+=`<li><b>${L+k}</b>${nome(i+k)}</li>`;
- r.innerHTML=quem+`<div class="turma">${nome(i)}${i>5?" do Ensino Fundamental":""}</div><p>Em 31 de março de ${L}, a criança terá ${anos(i)}. ${txt}</p><ul class="caminho" aria-label="Turma em cada ano">${c}</ul>${i<=5?`<p style="margin-top:18px"><a href="#umeis">Ver as UMEIs de Iranduba</a></p>`:""}`;
+ r.innerHTML=quem+`<div class="turma">${nome(i)}${i>5?" do Ensino Fundamental":""}</div><p>Em 31 de março de ${L}, a criança terá ${anos(i)}. ${txt}</p><ul class="caminho" aria-label="Turma em cada ano">${c}</ul>`;
 }
 ["mes","ano","letivo"].forEach(i=>$(i).addEventListener("change",mostrar));
 $("link-matricula").href=SITE_MATRICULA;$("link-matricula").textContent="Fazer a matrícula "+ANO_MATRICULA;
-$("lista").innerHTML=UMEIS.map(u=>`<li><b>${u[0]}</b>${u[1]}</li>`).join("");
-if(LISTA_CONFERIDA)$("conferir").remove();
 if(WHATSAPP)$("contato").innerHTML=`Ficou com dúvida? <a href="https://wa.me/${WHATSAPP}">Fale com a SEMEI pelo WhatsApp</a>`;
 mostrar();
 </script>
